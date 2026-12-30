@@ -51,6 +51,8 @@
         body {
             background-color: #F4F5F7;
             color: #1E1E24;
+            word-break: keep-all;
+            overflow-wrap: break-word;
             -webkit-font-smoothing: antialiased;
         }
         /* Custom subtle scrollbar */
@@ -99,7 +101,7 @@
         <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
             <!-- Brand & Streak -->
             <div class="flex items-center gap-3">
-                <div class="w-9 h-9 rounded-xl bg-charcoal text-white flex items-center justify-center font-bold text-sm tracking-tight shadow-sm">
+                <div class="w-9 h-9 rounded-xl bg-charcoal text-white flex items-center justify-center font-bold text-sm tracking-tight shadow-sm shrink-0">
                     27
                 </div>
                 <div>
@@ -113,8 +115,8 @@
             <!-- Right Actions: Streak + Backup -->
             <div class="flex items-center gap-2 sm:gap-3">
                 <!-- Streak Badge -->
-                <div class="flex items-center gap-1.5 bg-burgundy-50 text-burgundy-700 border border-burgundy-200 px-3 py-1.5 rounded-full text-xs font-semibold" title="50% 이상 달성한 연속 일수">
-                    <svg class="w-3.5 h-3.5 text-burgundy-700" fill="currentColor" viewBox="0 0 20 20">
+                <div class="flex items-center gap-1.5 bg-burgundy-50 text-burgundy-700 border border-burgundy-200 px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap" title="50% 이상 달성한 연속 일수">
+                    <svg class="w-3.5 h-3.5 text-burgundy-700 shrink-0" fill="currentColor" viewBox="0 0 20 20">
                         <path fill-rule="evenodd" d="M12.395 2.553a1 1 0 00-1.45-.385c-.345.23-.614.558-.822.88-.214.33-.403.713-.57 1.116-.334.804-.614 1.768-.84 2.734a31.365 31.365 0 00-.613 3.58 2.64 2.64 0 01-.945-1.067c-.328-.68-.398-1.534-.398-2.654A1 1 0 005.05 6.05 6.981 6.981 0 003 11a7 7 0 1011.95-4.95c-.592-.591-.98-.985-1.348-1.467-.363-.476-.724-1.063-1.207-2.03zM12.12 15.12A3 3 0 017 13s.879.5 2.5.5c0-1 .5-4 1.25-4.5.5 1 .786 1.293 1.371 1.879A2.99 2.99 0 0113 13a2.99 2.99 0 01-.879 2.121z" clip-rule="evenodd" />
                     </svg>
                     <span id="streak-display">0일 연속</span>
@@ -144,8 +146,8 @@
             
             <!-- Date Navigation & Progress Card -->
             <div class="bg-white rounded-2xl border border-coolgray-200 p-5 shadow-sm">
-                <div class="flex items-center justify-between gap-2 mb-4">
-                    <div class="flex items-center gap-1.5">
+                <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-2.5 mb-4">
+                    <div class="flex items-center gap-1.5 shrink-0 order-1">
                         <button id="btn-prev-day" class="p-2 rounded-xl border border-coolgray-200 hover:bg-coolgray-100 text-charcoal transition-colors" aria-label="이전 날짜">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
@@ -156,20 +158,18 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
                             </svg>
                         </button>
-                        <div class="ml-2">
-                            <h2 id="current-date-label" class="text-base sm:text-lg font-bold text-charcoal">2027년 1월 1일 (금)</h2>
-                        </div>
                     </div>
-                    <button id="btn-today" class="px-3 py-1.5 rounded-xl bg-coolgray-100 hover:bg-coolgray-200 text-charcoal text-xs font-semibold transition-colors">
+                    <button id="btn-today" class="order-2 sm:order-3 px-3 py-1.5 rounded-xl bg-coolgray-100 hover:bg-coolgray-200 text-charcoal text-xs font-semibold whitespace-nowrap shrink-0 transition-colors">
                         오늘로 이동
                     </button>
+                    <h2 id="current-date-label" class="order-3 sm:order-2 w-full sm:w-auto sm:flex-1 sm:ml-2 text-base sm:text-lg font-bold text-charcoal whitespace-nowrap">2027년 1월 1일 (금)</h2>
                 </div>
 
                 <!-- Progress Bar -->
                 <div>
                     <div class="flex items-end justify-between mb-1.5">
                         <span class="text-xs font-medium text-charcoal-muted">오늘의 달성률</span>
-                        <div class="flex items-baseline gap-1.5">
+                        <div class="flex items-baseline gap-1.5 whitespace-nowrap">
                             <span id="progress-count" class="text-xs text-charcoal-muted">0 / 6</span>
                             <span id="progress-percent" class="text-lg font-bold text-burgundy-700">0%</span>
                         </div>
@@ -181,10 +181,10 @@
             </div>
 
             <!-- Checklist Card -->
-            <div class="bg-white rounded-2xl border border-coolgray-200 p-5 shadow-sm">
+            <div class="bg-white rounded-2xl border border-coolgray-200 p-4 sm:p-5 shadow-sm">
                 <div class="flex items-center justify-between mb-4">
                     <h3 class="text-sm font-bold text-charcoal tracking-tight">루틴 체크리스트</h3>
-                    <button id="btn-open-add-modal" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-charcoal hover:bg-charcoal-light text-white text-xs font-semibold transition-colors shadow-sm">
+                    <button id="btn-open-add-modal" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-charcoal hover:bg-charcoal-light text-white text-xs font-semibold whitespace-nowrap transition-colors shadow-sm">
                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
                         </svg>
@@ -212,12 +212,12 @@
             
             <!-- Daily 3-Line Reflection Notepad -->
             <div class="bg-white rounded-2xl border border-coolgray-200 p-5 shadow-sm">
-                <div class="flex items-center justify-between mb-3">
+                <div class="flex items-center justify-between gap-2 mb-3">
                     <div>
                         <h3 class="text-sm font-bold text-charcoal">하루 3줄 회고 메모</h3>
                         <p class="text-[11px] text-charcoal-muted mt-0.5">전시·독서 한 줄 평이나 오늘의 생각을 가볍게 기록하세요.</p>
                     </div>
-                    <span id="memo-save-status" class="text-[11px] text-coolgray-400 font-medium">자동 저장됨</span>
+                    <span id="memo-save-status" class="text-[11px] text-coolgray-400 font-medium whitespace-nowrap shrink-0">자동 저장됨</span>
                 </div>
 
                 <textarea 
@@ -228,7 +228,7 @@
                 ></textarea>
 
                 <div class="mt-3 flex items-center justify-end">
-                    <button id="btn-copy-markdown" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-coolgray-200 hover:bg-coolgray-100 text-charcoal text-xs font-semibold transition-colors">
+                    <button id="btn-copy-markdown" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-coolgray-200 hover:bg-coolgray-100 text-charcoal text-xs font-semibold whitespace-nowrap transition-colors">
                         <svg class="w-3.5 h-3.5 text-charcoal-muted" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
                         </svg>
@@ -239,11 +239,11 @@
 
             <!-- Weekly / Monthly Achievement Tracker -->
             <div class="bg-white rounded-2xl border border-coolgray-200 p-5 shadow-sm">
-                <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center justify-between gap-2 mb-4">
                     <h3 class="text-sm font-bold text-charcoal">달성 현황 트래커</h3>
-                    <div class="inline-flex rounded-lg bg-coolgray-100 p-0.5">
-                        <button id="tab-weekly" class="px-2.5 py-1 rounded-md text-xs font-semibold bg-white text-charcoal shadow-sm transition-all">최근 7일</button>
-                        <button id="tab-monthly" class="px-2.5 py-1 rounded-md text-xs font-semibold text-charcoal-muted hover:text-charcoal transition-all">월간 히트맵</button>
+                    <div class="inline-flex rounded-lg bg-coolgray-100 p-0.5 shrink-0">
+                        <button id="tab-weekly" class="px-2.5 py-1 rounded-md text-xs font-semibold bg-white text-charcoal shadow-sm whitespace-nowrap transition-all">최근 7일</button>
+                        <button id="tab-monthly" class="px-2.5 py-1 rounded-md text-xs font-semibold text-charcoal-muted hover:text-charcoal whitespace-nowrap transition-all">월간 히트맵</button>
                     </div>
                 </div>
 
@@ -279,19 +279,19 @@
 
             <!-- Browser Notification & Reminder Control -->
             <div class="bg-white rounded-2xl border border-coolgray-200 p-5 shadow-sm">
-                <div class="flex items-center justify-between mb-2">
+                <div class="flex items-center justify-between gap-2 mb-2">
                     <h3 class="text-sm font-bold text-charcoal">리마인더 알림 설정</h3>
-                    <span id="notif-status-badge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-coolgray-100 text-charcoal-muted">확인 중</span>
+                    <span id="notif-status-badge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-coolgray-100 text-charcoal-muted whitespace-nowrap">확인 중</span>
                 </div>
                 <p class="text-xs text-charcoal-muted leading-relaxed mb-3.5">
                     페이지가 열려 있을 때 각 루틴에 설정된 시간이 되면 브라우저 알림과 토스트로 리마인드해 드립니다.
                 </p>
 
                 <div class="flex flex-wrap items-center gap-2 mb-3">
-                    <button id="btn-request-notif" class="flex-1 px-3 py-2 rounded-xl bg-burgundy-700 hover:bg-burgundy-800 text-white text-xs font-semibold transition-colors">
+                    <button id="btn-request-notif" class="flex-1 px-3 py-2 rounded-xl bg-burgundy-700 hover:bg-burgundy-800 text-white text-xs font-semibold whitespace-nowrap transition-colors">
                         브라우저 알림 권한 허용
                     </button>
-                    <button id="btn-test-notif" class="px-3 py-2 rounded-xl border border-coolgray-200 hover:bg-coolgray-100 text-charcoal text-xs font-semibold transition-colors">
+                    <button id="btn-test-notif" class="px-3 py-2 rounded-xl border border-coolgray-200 hover:bg-coolgray-100 text-charcoal text-xs font-semibold whitespace-nowrap transition-colors">
                         테스트 알림
                     </button>
                 </div>
@@ -299,7 +299,7 @@
                 <!-- Sound Toggle -->
                 <label class="flex items-center justify-between pt-3 border-t border-coolgray-100 cursor-pointer">
                     <span class="text-xs font-medium text-charcoal">부드러운 알림음(비프음) 사용</span>
-                    <div class="relative inline-flex items-center">
+                    <div class="relative inline-flex items-center shrink-0">
                         <input type="checkbox" id="toggle-sound" class="sr-only peer" checked>
                         <div class="w-9 h-5 bg-coolgray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-burgundy-700"></div>
                     </div>
@@ -310,7 +310,7 @@
     </main>
 
     <!-- Add / Edit Routine Modal -->
-    <div id="routine-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-charcoal/40 backdrop-blur-xs p-4">
+    <div id="routine-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-charcoal/40 backdrop-blur-sm p-4">
         <div class="bg-white rounded-2xl border border-coolgray-200 w-full max-w-md p-6 shadow-xl">
             <div class="flex items-center justify-between mb-4">
                 <h3 id="modal-title" class="text-base font-bold text-charcoal">새 루틴 추가</h3>
@@ -360,7 +360,7 @@
     </div>
 
     <!-- Custom Confirm Modal (No native confirm()) -->
-    <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-charcoal/40 backdrop-blur-xs p-4">
+    <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-charcoal/40 backdrop-blur-sm p-4">
         <div class="bg-white rounded-2xl border border-coolgray-200 w-full max-w-sm p-6 shadow-xl">
             <h3 id="confirm-title" class="text-base font-bold text-charcoal mb-2">확인</h3>
             <p id="confirm-message" class="text-xs text-charcoal-muted leading-relaxed mb-5"></p>
@@ -372,7 +372,7 @@
     </div>
 
     <!-- Toast Container -->
-    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+    <div id="toast-container" class="fixed bottom-5 left-4 right-4 sm:left-auto sm:right-5 sm:max-w-xs z-50 flex flex-col gap-2 pointer-events-none"></div>
 
     <script>
         /**
@@ -569,7 +569,7 @@
             const btn = document.getElementById('btn-request-notif');
             if (!('Notification' in window)) {
                 badge.textContent = '미지원 브라우저';
-                badge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-coolgray-100 text-coolgray-400';
+                badge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-coolgray-100 text-coolgray-400 whitespace-nowrap';
                 btn.disabled = true;
                 btn.classList.add('opacity-50', 'cursor-not-allowed');
                 return;
@@ -577,15 +577,15 @@
             const perm = Notification.permission;
             if (perm === 'granted') {
                 badge.textContent = '허용됨';
-                badge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-burgundy-50 text-burgundy-700';
+                badge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-burgundy-50 text-burgundy-700 whitespace-nowrap';
                 btn.textContent = '알림 권한 허용됨';
             } else if (perm === 'denied') {
                 badge.textContent = '차단됨';
-                badge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-red-50 text-red-700';
+                badge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-red-50 text-red-700 whitespace-nowrap';
                 btn.textContent = '브라우저 설정에서 허용 필요';
             } else {
                 badge.textContent = '대기 중';
-                badge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-coolgray-100 text-charcoal-muted';
+                badge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-coolgray-100 text-charcoal-muted whitespace-nowrap';
                 btn.textContent = '브라우저 알림 권한 허용';
             }
         }
@@ -673,12 +673,12 @@
             listEl.innerHTML = state.routines.map(routine => {
                 const isChecked = rec.completedIds.includes(routine.id);
                 const reminderBadge = routine.reminderTime
-                    ? `<button type="button" data-action="toggle-reminder" data-id="${routine.id}" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium transition-colors ${
+                    ? `<button type="button" data-action="toggle-reminder" data-id="${routine.id}" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium whitespace-nowrap transition-colors ${
                         routine.reminderEnabled
                             ? 'bg-burgundy-50 text-burgundy-700 hover:bg-burgundy-100'
                             : 'bg-coolgray-100 text-coolgray-400 hover:bg-coolgray-200 line-through'
                     }" title="클릭하여 알림 켜기/끄기">
-                        <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
                         </svg>
                         ${escapeHtml(routine.reminderTime)}
@@ -686,12 +686,12 @@
                     : '';
 
                 return `
-                    <li class="group flex items-start sm:items-center justify-between gap-3 p-3.5 rounded-xl border transition-all ${
+                    <li class="group flex items-start sm:items-center justify-between gap-2 sm:gap-3 p-3 sm:p-3.5 rounded-xl border transition-all ${
                         isChecked
                             ? 'bg-coolgray-50/80 border-coolgray-200'
                             : 'bg-white border-coolgray-200 hover:border-coolgray-300'
                     }">
-                        <label class="flex items-start gap-3 flex-1 cursor-pointer select-none">
+                        <label class="flex items-start gap-2.5 sm:gap-3 flex-1 min-w-0 cursor-pointer select-none">
                             <input type="checkbox" class="routine-checkbox sr-only" data-id="${routine.id}" ${isChecked ? 'checked' : ''} />
                             <span class="custom-check mt-0.5 w-5 h-5 rounded-md border-2 border-coolgray-300 flex items-center justify-center shrink-0 transition-colors bg-white">
                                 <svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
@@ -700,7 +700,7 @@
                             </span>
                             <div class="min-w-0 flex-1">
                                 <div class="flex flex-wrap items-center gap-1.5 mb-1">
-                                    <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-coolgray-100 text-charcoal-muted">
+                                    <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-coolgray-100 text-charcoal-muted whitespace-nowrap">
                                         ${escapeHtml(routine.category)}
                                     </span>
                                     ${reminderBadge}
@@ -714,7 +714,7 @@
                         </label>
 
                         <!-- Edit / Delete Controls -->
-                        <div class="flex items-center gap-1 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity shrink-0">
+                        <div class="flex items-center gap-0.5 sm:gap-1 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity shrink-0">
                             <button type="button" data-action="edit" data-id="${routine.id}" class="p-1.5 rounded-lg text-coolgray-400 hover:text-charcoal hover:bg-coolgray-100 transition-colors" title="수정">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
@@ -1024,16 +1024,16 @@
                 activeTrackerTab = 'weekly';
                 viewWeekly.classList.remove('hidden');
                 viewMonthly.classList.add('hidden');
-                tabWeekly.className = 'px-2.5 py-1 rounded-md text-xs font-semibold bg-white text-charcoal shadow-sm transition-all';
-                tabMonthly.className = 'px-2.5 py-1 rounded-md text-xs font-semibold text-charcoal-muted hover:text-charcoal transition-all';
+                tabWeekly.className = 'px-2.5 py-1 rounded-md text-xs font-semibold bg-white text-charcoal shadow-sm whitespace-nowrap transition-all';
+                tabMonthly.className = 'px-2.5 py-1 rounded-md text-xs font-semibold text-charcoal-muted hover:text-charcoal whitespace-nowrap transition-all';
             });
 
             tabMonthly.addEventListener('click', () => {
                 activeTrackerTab = 'monthly';
                 viewMonthly.classList.remove('hidden');
                 viewWeekly.classList.add('hidden');
-                tabMonthly.className = 'px-2.5 py-1 rounded-md text-xs font-semibold bg-white text-charcoal shadow-sm transition-all';
-                tabWeekly.className = 'px-2.5 py-1 rounded-md text-xs font-semibold text-charcoal-muted hover:text-charcoal transition-all';
+                tabMonthly.className = 'px-2.5 py-1 rounded-md text-xs font-semibold bg-white text-charcoal shadow-sm whitespace-nowrap transition-all';
+                tabWeekly.className = 'px-2.5 py-1 rounded-md text-xs font-semibold text-charcoal-muted hover:text-charcoal whitespace-nowrap transition-all';
             });
 
             // Jump to date from tracker
@@ -1139,4 +1139,3 @@
     </script>
 </body>
 </html>
-```
