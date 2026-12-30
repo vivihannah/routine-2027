@@ -1,0 +1,1143 @@
+```html
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2027 데일리 루틴 체크리스트</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Pretendard & Inter Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Pretendard', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        charcoal: {
+                            DEFAULT: '#1E1E24',
+                            light: '#2D2D35',
+                            muted: '#52525B'
+                        },
+                        coolgray: {
+                            50: '#F8F9FA',
+                            100: '#F1F3F5',
+                            200: '#E5E7EB',
+                            300: '#D1D5DB',
+                            400: '#9CA3AF'
+                        },
+                        burgundy: {
+                            50: '#FDF2F4',
+                            100: '#FCE7EB',
+                            200: '#F5C2CE',
+                            300: '#E88DA4',
+                            500: '#9F2B4E',
+                            700: '#7A1F3D',
+                            800: '#611830',
+                            900: '#4A1224'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #F4F5F7;
+            color: #1E1E24;
+            -webkit-font-smoothing: antialiased;
+        }
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D1D5DB;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #9CA3AF;
+        }
+        /* Checkbox transition */
+        .routine-checkbox:checked + .custom-check {
+            background-color: #7A1F3D;
+            border-color: #7A1F3D;
+        }
+        .routine-checkbox:checked + .custom-check svg {
+            opacity: 1;
+            transform: scale(1);
+        }
+        .custom-check svg {
+            opacity: 0;
+            transform: scale(0.7);
+            transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        /* Toast animation */
+        @keyframes slideInUp {
+            from { transform: translateY(16px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .toast-enter {
+            animation: slideInUp 0.25s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Top Navigation Bar -->
+    <header class="bg-white border-b border-coolgray-200 sticky top-0 z-30">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <!-- Brand & Streak -->
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-charcoal text-white flex items-center justify-center font-bold text-sm tracking-tight shadow-sm">
+                    27
+                </div>
+                <div>
+                    <h1 class="text-base sm:text-lg font-bold tracking-tight text-charcoal leading-tight">
+                        2027 데일리 루틴
+                    </h1>
+                    <p class="text-xs text-charcoal-muted">작고 꾸준한 나만의 기준</p>
+                </div>
+            </div>
+
+            <!-- Right Actions: Streak + Backup -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Streak Badge -->
+                <div class="flex items-center gap-1.5 bg-burgundy-50 text-burgundy-700 border border-burgundy-200 px-3 py-1.5 rounded-full text-xs font-semibold" title="50% 이상 달성한 연속 일수">
+                    <svg class="w-3.5 h-3.5 text-burgundy-700" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M12.395 2.553a1 1 0 00-1.45-.385c-.345.23-.614.558-.822.88-.214.33-.403.713-.57 1.116-.334.804-.614 1.768-.84 2.734a31.365 31.365 0 00-.613 3.58 2.64 2.64 0 01-.945-1.067c-.328-.68-.398-1.534-.398-2.654A1 1 0 005.05 6.05 6.981 6.981 0 003 11a7 7 0 1011.95-4.95c-.592-.591-.98-.985-1.348-1.467-.363-.476-.724-1.063-1.207-2.03zM12.12 15.12A3 3 0 017 13s.879.5 2.5.5c0-1 .5-4 1.25-4.5.5 1 .786 1.293 1.371 1.879A2.99 2.99 0 0113 13a2.99 2.99 0 01-.879 2.121z" clip-rule="evenodd" />
+                    </svg>
+                    <span id="streak-display">0일 연속</span>
+                </div>
+
+                <!-- Backup / Restore Buttons -->
+                <button id="btn-export" class="p-2 rounded-lg text-charcoal-muted hover:text-charcoal hover:bg-coolgray-100 transition-colors" title="JSON 데이터 내보내기(백업)">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                    </svg>
+                </button>
+                <label class="p-2 rounded-lg text-charcoal-muted hover:text-charcoal hover:bg-coolgray-100 transition-colors cursor-pointer" title="JSON 데이터 불러오기(복원)">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                    </svg>
+                    <input type="file" id="input-import" accept=".json" class="hidden" />
+                </label>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        
+        <!-- LEFT COLUMN: Date Nav + Daily Checklist (7 cols on lg) -->
+        <section class="lg:col-span-7 space-y-5">
+            
+            <!-- Date Navigation & Progress Card -->
+            <div class="bg-white rounded-2xl border border-coolgray-200 p-5 shadow-sm">
+                <div class="flex items-center justify-between gap-2 mb-4">
+                    <div class="flex items-center gap-1.5">
+                        <button id="btn-prev-day" class="p-2 rounded-xl border border-coolgray-200 hover:bg-coolgray-100 text-charcoal transition-colors" aria-label="이전 날짜">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                            </svg>
+                        </button>
+                        <button id="btn-next-day" class="p-2 rounded-xl border border-coolgray-200 hover:bg-coolgray-100 text-charcoal transition-colors" aria-label="다음 날짜">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                            </svg>
+                        </button>
+                        <div class="ml-2">
+                            <h2 id="current-date-label" class="text-base sm:text-lg font-bold text-charcoal">2027년 1월 1일 (금)</h2>
+                        </div>
+                    </div>
+                    <button id="btn-today" class="px-3 py-1.5 rounded-xl bg-coolgray-100 hover:bg-coolgray-200 text-charcoal text-xs font-semibold transition-colors">
+                        오늘로 이동
+                    </button>
+                </div>
+
+                <!-- Progress Bar -->
+                <div>
+                    <div class="flex items-end justify-between mb-1.5">
+                        <span class="text-xs font-medium text-charcoal-muted">오늘의 달성률</span>
+                        <div class="flex items-baseline gap-1.5">
+                            <span id="progress-count" class="text-xs text-charcoal-muted">0 / 6</span>
+                            <span id="progress-percent" class="text-lg font-bold text-burgundy-700">0%</span>
+                        </div>
+                    </div>
+                    <div class="w-full h-2.5 bg-coolgray-100 rounded-full overflow-hidden">
+                        <div id="progress-bar" class="h-full bg-burgundy-700 rounded-full transition-all duration-300 ease-out" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Checklist Card -->
+            <div class="bg-white rounded-2xl border border-coolgray-200 p-5 shadow-sm">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-sm font-bold text-charcoal tracking-tight">루틴 체크리스트</h3>
+                    <button id="btn-open-add-modal" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-charcoal hover:bg-charcoal-light text-white text-xs font-semibold transition-colors shadow-sm">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                        </svg>
+                        루틴 추가
+                    </button>
+                </div>
+
+                <!-- Routine Items List -->
+                <ul id="routine-list" class="space-y-2.5">
+                    <!-- Rendered dynamically via JS -->
+                </ul>
+
+                <!-- Empty State -->
+                <div id="empty-state" class="hidden py-10 text-center">
+                    <p class="text-sm text-charcoal-muted mb-3">등록된 루틴이 없습니다.</p>
+                    <button id="btn-empty-add" class="px-4 py-2 rounded-xl bg-burgundy-700 text-white text-xs font-semibold hover:bg-burgundy-800 transition-colors">
+                        첫 루틴 만들기
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- RIGHT COLUMN: 3-Line Reflection + Tracker + Notification Settings (5 cols on lg) -->
+        <aside class="lg:col-span-5 space-y-5">
+            
+            <!-- Daily 3-Line Reflection Notepad -->
+            <div class="bg-white rounded-2xl border border-coolgray-200 p-5 shadow-sm">
+                <div class="flex items-center justify-between mb-3">
+                    <div>
+                        <h3 class="text-sm font-bold text-charcoal">하루 3줄 회고 메모</h3>
+                        <p class="text-[11px] text-charcoal-muted mt-0.5">전시·독서 한 줄 평이나 오늘의 생각을 가볍게 기록하세요.</p>
+                    </div>
+                    <span id="memo-save-status" class="text-[11px] text-coolgray-400 font-medium">자동 저장됨</span>
+                </div>
+
+                <textarea 
+                    id="daily-memo" 
+                    rows="5" 
+                    placeholder="- 오늘 가장 잘한 일:&#10;- 인상 깊었던 문장이나 생각:&#10;- 내일 이어가고 싶은 작은 기준:"
+                    class="w-full rounded-xl bg-coolgray-50 border border-coolgray-200 p-3.5 text-sm text-charcoal placeholder-coolgray-400 focus:outline-none focus:ring-2 focus:ring-burgundy-700/20 focus:border-burgundy-700 transition-all resize-none leading-relaxed"
+                ></textarea>
+
+                <div class="mt-3 flex items-center justify-end">
+                    <button id="btn-copy-markdown" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-coolgray-200 hover:bg-coolgray-100 text-charcoal text-xs font-semibold transition-colors">
+                        <svg class="w-3.5 h-3.5 text-charcoal-muted" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                        </svg>
+                        마크다운 복사
+                    </button>
+                </div>
+            </div>
+
+            <!-- Weekly / Monthly Achievement Tracker -->
+            <div class="bg-white rounded-2xl border border-coolgray-200 p-5 shadow-sm">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-sm font-bold text-charcoal">달성 현황 트래커</h3>
+                    <div class="inline-flex rounded-lg bg-coolgray-100 p-0.5">
+                        <button id="tab-weekly" class="px-2.5 py-1 rounded-md text-xs font-semibold bg-white text-charcoal shadow-sm transition-all">최근 7일</button>
+                        <button id="tab-monthly" class="px-2.5 py-1 rounded-md text-xs font-semibold text-charcoal-muted hover:text-charcoal transition-all">월간 히트맵</button>
+                    </div>
+                </div>
+
+                <!-- Weekly Bar Chart View -->
+                <div id="view-weekly">
+                    <div id="weekly-chart" class="grid grid-cols-7 gap-2 items-end h-32 pt-4 pb-1">
+                        <!-- Rendered dynamically -->
+                    </div>
+                    <p class="text-[11px] text-coolgray-400 text-center mt-2">막대를 클릭하면 해당 날짜로 이동합니다.</p>
+                </div>
+
+                <!-- Monthly Heatmap View -->
+                <div id="view-monthly" class="hidden">
+                    <div class="flex items-center justify-between mb-2">
+                        <span id="heatmap-month-label" class="text-xs font-semibold text-charcoal-muted">2027년 1월</span>
+                        <div class="flex items-center gap-1 text-[10px] text-coolgray-400">
+                            <span>0%</span>
+                            <span class="w-2.5 h-2.5 rounded-sm bg-coolgray-100 inline-block"></span>
+                            <span class="w-2.5 h-2.5 rounded-sm bg-burgundy-200 inline-block"></span>
+                            <span class="w-2.5 h-2.5 rounded-sm bg-burgundy-500 inline-block"></span>
+                            <span class="w-2.5 h-2.5 rounded-sm bg-burgundy-700 inline-block"></span>
+                            <span>100%</span>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-medium text-coolgray-400 mb-1">
+                        <span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
+                    </div>
+                    <div id="monthly-heatmap" class="grid grid-cols-7 gap-1">
+                        <!-- Rendered dynamically -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Browser Notification & Reminder Control -->
+            <div class="bg-white rounded-2xl border border-coolgray-200 p-5 shadow-sm">
+                <div class="flex items-center justify-between mb-2">
+                    <h3 class="text-sm font-bold text-charcoal">리마인더 알림 설정</h3>
+                    <span id="notif-status-badge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-coolgray-100 text-charcoal-muted">확인 중</span>
+                </div>
+                <p class="text-xs text-charcoal-muted leading-relaxed mb-3.5">
+                    페이지가 열려 있을 때 각 루틴에 설정된 시간이 되면 브라우저 알림과 토스트로 리마인드해 드립니다.
+                </p>
+
+                <div class="flex flex-wrap items-center gap-2 mb-3">
+                    <button id="btn-request-notif" class="flex-1 px-3 py-2 rounded-xl bg-burgundy-700 hover:bg-burgundy-800 text-white text-xs font-semibold transition-colors">
+                        브라우저 알림 권한 허용
+                    </button>
+                    <button id="btn-test-notif" class="px-3 py-2 rounded-xl border border-coolgray-200 hover:bg-coolgray-100 text-charcoal text-xs font-semibold transition-colors">
+                        테스트 알림
+                    </button>
+                </div>
+
+                <!-- Sound Toggle -->
+                <label class="flex items-center justify-between pt-3 border-t border-coolgray-100 cursor-pointer">
+                    <span class="text-xs font-medium text-charcoal">부드러운 알림음(비프음) 사용</span>
+                    <div class="relative inline-flex items-center">
+                        <input type="checkbox" id="toggle-sound" class="sr-only peer" checked>
+                        <div class="w-9 h-5 bg-coolgray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-burgundy-700"></div>
+                    </div>
+                </label>
+            </div>
+
+        </aside>
+    </main>
+
+    <!-- Add / Edit Routine Modal -->
+    <div id="routine-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-charcoal/40 backdrop-blur-xs p-4">
+        <div class="bg-white rounded-2xl border border-coolgray-200 w-full max-w-md p-6 shadow-xl">
+            <div class="flex items-center justify-between mb-4">
+                <h3 id="modal-title" class="text-base font-bold text-charcoal">새 루틴 추가</h3>
+                <button id="btn-close-modal" class="p-1.5 rounded-lg text-coolgray-400 hover:text-charcoal hover:bg-coolgray-100">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <form id="routine-form" class="space-y-4">
+                <input type="hidden" id="edit-routine-id" />
+                
+                <div>
+                    <label for="input-category" class="block text-xs font-semibold text-charcoal mb-1.5">카테고리</label>
+                    <input type="text" id="input-category" required placeholder="예: 이동/영어, 건강/수분, 기록/성장" class="w-full rounded-xl border border-coolgray-200 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-burgundy-700/20 focus:border-burgundy-700" />
+                </div>
+
+                <div>
+                    <label for="input-title" class="block text-xs font-semibold text-charcoal mb-1.5">루틴 내용</label>
+                    <input type="text" id="input-title" required placeholder="예: 드라이브 영어 섀도잉 (15~20분)" class="w-full rounded-xl border border-coolgray-200 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-burgundy-700/20 focus:border-burgundy-700" />
+                </div>
+
+                <div class="grid grid-cols-2 gap-3 items-center pt-1">
+                    <div>
+                        <label for="input-time" class="block text-xs font-semibold text-charcoal mb-1.5">알림 시간</label>
+                        <input type="time" id="input-time" class="w-full rounded-xl border border-coolgray-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-burgundy-700/20 focus:border-burgundy-700" />
+                    </div>
+                    <div class="pt-5">
+                        <label class="flex items-center gap-2 cursor-pointer">
+                            <input type="checkbox" id="input-reminder-enabled" class="w-4 h-4 rounded accent-burgundy-700" checked />
+                            <span class="text-xs font-medium text-charcoal">알림 켜기</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-end gap-2 pt-3 border-t border-coolgray-100">
+                    <button type="button" id="btn-cancel-modal" class="px-4 py-2 rounded-xl text-xs font-semibold text-charcoal-muted hover:bg-coolgray-100 transition-colors">
+                        취소
+                    </button>
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-burgundy-700 hover:bg-burgundy-800 text-white text-xs font-semibold transition-colors">
+                        저장하기
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Custom Confirm Modal (No native confirm()) -->
+    <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-charcoal/40 backdrop-blur-xs p-4">
+        <div class="bg-white rounded-2xl border border-coolgray-200 w-full max-w-sm p-6 shadow-xl">
+            <h3 id="confirm-title" class="text-base font-bold text-charcoal mb-2">확인</h3>
+            <p id="confirm-message" class="text-xs text-charcoal-muted leading-relaxed mb-5"></p>
+            <div class="flex items-center justify-end gap-2">
+                <button id="btn-confirm-cancel" class="px-4 py-2 rounded-xl text-xs font-semibold text-charcoal-muted hover:bg-coolgray-100 transition-colors">취소</button>
+                <button id="btn-confirm-ok" class="px-4 py-2 rounded-xl bg-burgundy-700 hover:bg-burgundy-800 text-white text-xs font-semibold transition-colors">확인</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+
+    <script>
+        /**
+         * 2027 Daily Routine Checklist Application
+         * All state is persisted to localStorage under STORAGE_KEY.
+         */
+        const STORAGE_KEY = 'routine_checklist_2027_v1';
+
+        // Default routines tailored to user's lifestyle
+        const DEFAULT_ROUTINES = [
+            { id: 'r1', category: '이동/영어', title: '드라이브 영어 섀도잉 (15~20분)', reminderTime: '08:30', reminderEnabled: true },
+            { id: 'r2', category: '기록/성장', title: '하루 10분 에세이·회고 (생각 3줄 정리)', reminderTime: '21:30', reminderEnabled: true },
+            { id: 'r3', category: '건강/수분', title: '기상 직후 미지근한 물 한 잔', reminderTime: '07:30', reminderEnabled: true },
+            { id: 'r4', category: '건강/카페인', title: '오후 카페인 컷오프 (디카페인/연하게)', reminderTime: '14:00', reminderEnabled: true },
+            { id: 'r5', category: '건강/식단', title: '저당·고단백 식단 기준 유지', reminderTime: '12:00', reminderEnabled: false },
+            { id: 'r6', category: '휴식/독서', title: '잠들기 전 20분 이북(E-book) 독서', reminderTime: '22:30', reminderEnabled: true }
+        ];
+
+        // Application State
+        let state = {
+            routines: [],
+            records: {}, // { 'YYYY-MM-DD': { completedIds: ['r1', ...], memo: '...' } }
+            settings: {
+                soundEnabled: true
+            }
+        };
+
+        let selectedDateStr = getTodayDateStr();
+        let activeTrackerTab = 'weekly'; // 'weekly' | 'monthly'
+        let lastTriggeredMinute = ''; // Prevents duplicate notifications in the same minute
+        let confirmCallback = null;
+
+        // --- Date Utility Functions ---
+        function formatDateStr(dateObj) {
+            const y = dateObj.getFullYear();
+            const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+            const d = String(dateObj.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        function getTodayDateStr() {
+            return formatDateStr(new Date());
+        }
+
+        function parseDateStr(dateStr) {
+            const [y, m, d] = dateStr.split('-').map(Number);
+            return new Date(y, m - 1, d);
+        }
+
+        function formatKoreanDate(dateStr) {
+            const d = parseDateStr(dateStr);
+            const days = ['일', '월', '화', '수', '목', '금', '토'];
+            return `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일 (${days[d.getDay()]})`;
+        }
+
+        function shiftDate(dateStr, deltaDays) {
+            const d = parseDateStr(dateStr);
+            d.setDate(d.getDate() + deltaDays);
+            return formatDateStr(d);
+        }
+
+        // --- Storage Management ---
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    state.routines = Array.isArray(parsed.routines) ? parsed.routines : [...DEFAULT_ROUTINES];
+                    state.records = parsed.records && typeof parsed.records === 'object' ? parsed.records : {};
+                    state.settings = parsed.settings && typeof parsed.settings === 'object'
+                        ? { soundEnabled: parsed.settings.soundEnabled !== false }
+                        : { soundEnabled: true };
+                } else {
+                    state.routines = [...DEFAULT_ROUTINES];
+                    state.records = {};
+                    state.settings = { soundEnabled: true };
+                    saveState();
+                }
+            } catch (e) {
+                console.error('Failed to load state:', e);
+                state.routines = [...DEFAULT_ROUTINES];
+                state.records = {};
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {
+                console.error('Failed to save state:', e);
+                showToast('저장 공간이 부족하여 데이터를 저장하지 못했습니다.', 'error');
+            }
+        }
+
+        function getDayRecord(dateStr) {
+            if (!state.records[dateStr]) {
+                state.records[dateStr] = { completedIds: [], memo: '' };
+            }
+            return state.records[dateStr];
+        }
+
+        function getCompletionRate(dateStr) {
+            if (state.routines.length === 0) return 0;
+            const rec = state.records[dateStr];
+            if (!rec || !rec.completedIds) return 0;
+            const validCompleted = rec.completedIds.filter(id => state.routines.some(r => r.id === id));
+            return Math.round((validCompleted.length / state.routines.length) * 100);
+        }
+
+        // --- Streak Calculation (50% or more completion counts as a streak day) ---
+        function calculateStreak() {
+            let streak = 0;
+            let cursor = getTodayDateStr();
+            
+            // If today is not yet >= 50%, check from yesterday so ongoing streak isn't broken mid-day
+            if (getCompletionRate(cursor) < 50) {
+                cursor = shiftDate(cursor, -1);
+            }
+
+            while (getCompletionRate(cursor) >= 50) {
+                streak++;
+                cursor = shiftDate(cursor, -1);
+                if (streak > 3650) break; // safety cap
+            }
+            return streak;
+        }
+
+        // --- Audio Chime (Web Audio API) ---
+        function playGentleChime() {
+            if (!state.settings.soundEnabled) return;
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                const ctx = new AudioCtx();
+                const now = ctx.currentTime;
+
+                const notes = [523.25, 659.25]; // C5 -> E5 soft chime
+                notes.forEach((freq, idx) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now + idx * 0.14);
+
+                    gain.gain.setValueAtTime(0.001, now + idx * 0.14);
+                    gain.gain.exponentialRampToValueAtTime(0.12, now + idx * 0.14 + 0.03);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.14 + 0.35);
+
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now + idx * 0.14);
+                    osc.stop(now + idx * 0.14 + 0.36);
+                });
+            } catch (e) {
+                console.warn('Web Audio API playback skipped:', e);
+            }
+        }
+
+        // --- Toast Notification ---
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const accentClass = type === 'reminder'
+                ? 'bg-burgundy-700 text-white border-burgundy-800'
+                : type === 'error'
+                ? 'bg-red-700 text-white border-red-800'
+                : 'bg-charcoal text-white border-charcoal-light';
+
+            toast.className = `toast-enter pointer-events-auto px-4 py-3 rounded-xl border shadow-lg text-xs font-medium flex items-center justify-between gap-3 ${accentClass}`;
+            toast.innerHTML = `
+                <span class="leading-relaxed">${escapeHtml(message)}</span>
+                <button class="opacity-70 hover:opacity-100 shrink-0" onclick="this.parentElement.remove()">✕</button>
+            `;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.25s ease';
+                setTimeout(() => toast.remove(), 250);
+            }, 4000);
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        // --- Browser Notification API ---
+        function updateNotificationBadge() {
+            const badge = document.getElementById('notif-status-badge');
+            const btn = document.getElementById('btn-request-notif');
+            if (!('Notification' in window)) {
+                badge.textContent = '미지원 브라우저';
+                badge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-coolgray-100 text-coolgray-400';
+                btn.disabled = true;
+                btn.classList.add('opacity-50', 'cursor-not-allowed');
+                return;
+            }
+            const perm = Notification.permission;
+            if (perm === 'granted') {
+                badge.textContent = '허용됨';
+                badge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-burgundy-50 text-burgundy-700';
+                btn.textContent = '알림 권한 허용됨';
+            } else if (perm === 'denied') {
+                badge.textContent = '차단됨';
+                badge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-red-50 text-red-700';
+                btn.textContent = '브라우저 설정에서 허용 필요';
+            } else {
+                badge.textContent = '대기 중';
+                badge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-coolgray-100 text-charcoal-muted';
+                btn.textContent = '브라우저 알림 권한 허용';
+            }
+        }
+
+        function triggerReminderNotification(title, body) {
+            playGentleChime();
+            showToast(`⏰ ${title}: ${body}`, 'reminder');
+
+            if ('Notification' in window && Notification.permission === 'granted') {
+                try {
+                    new Notification(title, { body });
+                } catch (e) {
+                    console.warn('Notification API error:', e);
+                }
+            }
+        }
+
+        function checkReminders() {
+            const now = new Date();
+            const hh = String(now.getHours()).padStart(2, '0');
+            const mm = String(now.getMinutes()).padStart(2, '0');
+            const currentHM = `${hh}:${mm}`;
+
+            if (currentHM === lastTriggeredMinute) return;
+
+            const todayRec = getDayRecord(getTodayDateStr());
+            const dueRoutines = state.routines.filter(r =>
+                r.reminderEnabled &&
+                r.reminderTime === currentHM &&
+                !todayRec.completedIds.includes(r.id)
+            );
+
+            if (dueRoutines.length > 0) {
+                lastTriggeredMinute = currentHM;
+                dueRoutines.forEach(r => {
+                    triggerReminderNotification(`[${r.category}] 루틴 리마인더`, r.title);
+                });
+            }
+        }
+
+        // --- Rendering Functions ---
+        function renderAll() {
+            renderHeaderAndDate();
+            renderRoutineList();
+            renderMemo();
+            renderTracker();
+        }
+
+        function renderHeaderAndDate() {
+            document.getElementById('current-date-label').textContent = formatKoreanDate(selectedDateStr);
+            const isToday = selectedDateStr === getTodayDateStr();
+            const btnToday = document.getElementById('btn-today');
+            if (isToday) {
+                btnToday.classList.add('opacity-50');
+            } else {
+                btnToday.classList.remove('opacity-50');
+            }
+
+            // Progress
+            const rec = getDayRecord(selectedDateStr);
+            const total = state.routines.length;
+            const completed = rec.completedIds.filter(id => state.routines.some(r => r.id === id)).length;
+            const percent = total === 0 ? 0 : Math.round((completed / total) * 100);
+
+            document.getElementById('progress-count').textContent = `${completed} / ${total}`;
+            document.getElementById('progress-percent').textContent = `${percent}%`;
+            document.getElementById('progress-bar').style.width = `${percent}%`;
+
+            // Streak
+            document.getElementById('streak-display').textContent = `${calculateStreak()}일 연속`;
+        }
+
+        function renderRoutineList() {
+            const listEl = document.getElementById('routine-list');
+            const emptyEl = document.getElementById('empty-state');
+            const rec = getDayRecord(selectedDateStr);
+
+            if (state.routines.length === 0) {
+                listEl.innerHTML = '';
+                emptyEl.classList.remove('hidden');
+                return;
+            }
+
+            emptyEl.classList.add('hidden');
+            listEl.innerHTML = state.routines.map(routine => {
+                const isChecked = rec.completedIds.includes(routine.id);
+                const reminderBadge = routine.reminderTime
+                    ? `<button type="button" data-action="toggle-reminder" data-id="${routine.id}" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium transition-colors ${
+                        routine.reminderEnabled
+                            ? 'bg-burgundy-50 text-burgundy-700 hover:bg-burgundy-100'
+                            : 'bg-coolgray-100 text-coolgray-400 hover:bg-coolgray-200 line-through'
+                    }" title="클릭하여 알림 켜기/끄기">
+                        <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+                        </svg>
+                        ${escapeHtml(routine.reminderTime)}
+                    </button>`
+                    : '';
+
+                return `
+                    <li class="group flex items-start sm:items-center justify-between gap-3 p-3.5 rounded-xl border transition-all ${
+                        isChecked
+                            ? 'bg-coolgray-50/80 border-coolgray-200'
+                            : 'bg-white border-coolgray-200 hover:border-coolgray-300'
+                    }">
+                        <label class="flex items-start gap-3 flex-1 cursor-pointer select-none">
+                            <input type="checkbox" class="routine-checkbox sr-only" data-id="${routine.id}" ${isChecked ? 'checked' : ''} />
+                            <span class="custom-check mt-0.5 w-5 h-5 rounded-md border-2 border-coolgray-300 flex items-center justify-center shrink-0 transition-colors bg-white">
+                                <svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                                </svg>
+                            </span>
+                            <div class="min-w-0 flex-1">
+                                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                                    <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-coolgray-100 text-charcoal-muted">
+                                        ${escapeHtml(routine.category)}
+                                    </span>
+                                    ${reminderBadge}
+                                </div>
+                                <p class="text-sm font-medium leading-snug transition-colors ${
+                                    isChecked ? 'line-through text-coolgray-400' : 'text-charcoal'
+                                }">
+                                    ${escapeHtml(routine.title)}
+                                </p>
+                            </div>
+                        </label>
+
+                        <!-- Edit / Delete Controls -->
+                        <div class="flex items-center gap-1 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity shrink-0">
+                            <button type="button" data-action="edit" data-id="${routine.id}" class="p-1.5 rounded-lg text-coolgray-400 hover:text-charcoal hover:bg-coolgray-100 transition-colors" title="수정">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                                </svg>
+                            </button>
+                            <button type="button" data-action="delete" data-id="${routine.id}" class="p-1.5 rounded-lg text-coolgray-400 hover:text-red-600 hover:bg-red-50 transition-colors" title="삭제">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                </svg>
+                            </button>
+                        </div>
+                    </li>
+                `;
+            }).join('');
+        }
+
+        function renderMemo() {
+            const rec = getDayRecord(selectedDateStr);
+            document.getElementById('daily-memo').value = rec.memo || '';
+        }
+
+        function renderTracker() {
+            renderWeeklyChart();
+            renderMonthlyHeatmap();
+        }
+
+        function renderWeeklyChart() {
+            const container = document.getElementById('weekly-chart');
+            const daysKo = ['일', '월', '화', '수', '목', '금', '토'];
+            const todayStr = getTodayDateStr();
+            let html = '';
+
+            for (let i = 6; i >= 0; i--) {
+                const dStr = shiftDate(todayStr, -i);
+                const dObj = parseDateStr(dStr);
+                const rate = getCompletionRate(dStr);
+                const isSelected = dStr === selectedDateStr;
+                const barHeight = Math.max(rate, 4); // minimum visible sliver
+
+                html += `
+                    <button type="button" data-jump-date="${dStr}" class="flex flex-col items-center gap-1.5 group focus:outline-none">
+                        <span class="text-[10px] font-semibold ${isSelected ? 'text-burgundy-700' : 'text-coolgray-400'}">${rate}%</span>
+                        <div class="w-full max-w-[28px] h-20 bg-coolgray-100 rounded-lg flex items-end overflow-hidden p-0.5 ${isSelected ? 'ring-2 ring-burgundy-700/40' : ''}">
+                            <div class="w-full rounded-md transition-all duration-300 ${
+                                rate === 100 ? 'bg-burgundy-700' : rate >= 50 ? 'bg-burgundy-500' : rate > 0 ? 'bg-burgundy-300' : 'bg-coolgray-200'
+                            }" style="height: ${barHeight}%"></div>
+                        </div>
+                        <span class="text-[11px] font-medium ${isSelected ? 'text-charcoal font-bold' : 'text-charcoal-muted'}">
+                            ${daysKo[dObj.getDay()]}
+                        </span>
+                    </button>
+                `;
+            }
+            container.innerHTML = html;
+        }
+
+        function renderMonthlyHeatmap() {
+            const baseDate = parseDateStr(selectedDateStr);
+            const year = baseDate.getFullYear();
+            const month = baseDate.getMonth();
+            document.getElementById('heatmap-month-label').textContent = `${year}년 ${month + 1}월`;
+
+            const firstDayOfWeek = new Date(year, month, 1).getDay();
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+            const container = document.getElementById('monthly-heatmap');
+            let html = '';
+
+            // Leading empty cells
+            for (let i = 0; i < firstDayOfWeek; i++) {
+                html += `<div class="aspect-square"></div>`;
+            }
+
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                const rate = getCompletionRate(dStr);
+                const isSelected = dStr === selectedDateStr;
+
+                let colorClass = 'bg-coolgray-100 text-charcoal-muted hover:bg-coolgray-200';
+                if (rate === 100) colorClass = 'bg-burgundy-700 text-white';
+                else if (rate >= 65) colorClass = 'bg-burgundy-500 text-white';
+                else if (rate > 0) colorClass = 'bg-burgundy-200 text-burgundy-900';
+
+                html += `
+                    <button type="button" data-jump-date="${dStr}" title="${dStr}: ${rate}% 달성" class="aspect-square rounded-lg text-[11px] font-semibold flex items-center justify-center transition-all ${colorClass} ${
+                        isSelected ? 'ring-2 ring-charcoal ring-offset-1' : ''
+                    }">
+                        ${day}
+                    </button>
+                `;
+            }
+            container.innerHTML = html;
+        }
+
+        // --- Modal Helpers ---
+        function openRoutineModal(routine = null) {
+            const modal = document.getElementById('routine-modal');
+            const titleEl = document.getElementById('modal-title');
+            const idInput = document.getElementById('edit-routine-id');
+            const catInput = document.getElementById('input-category');
+            const titleInput = document.getElementById('input-title');
+            const timeInput = document.getElementById('input-time');
+            const enabledInput = document.getElementById('input-reminder-enabled');
+
+            if (routine) {
+                titleEl.textContent = '루틴 수정';
+                idInput.value = routine.id;
+                catInput.value = routine.category;
+                titleInput.value = routine.title;
+                timeInput.value = routine.reminderTime || '';
+                enabledInput.checked = !!routine.reminderEnabled;
+            } else {
+                titleEl.textContent = '새 루틴 추가';
+                idInput.value = '';
+                catInput.value = '';
+                titleInput.value = '';
+                timeInput.value = '09:00';
+                enabledInput.checked = true;
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            catInput.focus();
+        }
+
+        function closeRoutineModal() {
+            const modal = document.getElementById('routine-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function openConfirmModal(title, message, onConfirm) {
+            document.getElementById('confirm-title').textContent = title;
+            document.getElementById('confirm-message').textContent = message;
+            confirmCallback = onConfirm;
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeConfirmModal() {
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            confirmCallback = null;
+        }
+
+        // --- Clipboard Copy (iFrame-safe execCommand fallback) ---
+        function copyTextToClipboard(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast('마크다운 형식으로 클립보드에 복사되었습니다.');
+            } catch (e) {
+                showToast('복사에 실패했습니다. 직접 선택해 복사해 주세요.', 'error');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // --- Event Listeners ---
+        function bindEvents() {
+            // Date navigation
+            document.getElementById('btn-prev-day').addEventListener('click', () => {
+                selectedDateStr = shiftDate(selectedDateStr, -1);
+                renderAll();
+            });
+            document.getElementById('btn-next-day').addEventListener('click', () => {
+                selectedDateStr = shiftDate(selectedDateStr, 1);
+                renderAll();
+            });
+            document.getElementById('btn-today').addEventListener('click', () => {
+                selectedDateStr = getTodayDateStr();
+                renderAll();
+            });
+
+            // Checklist interactions (event delegation)
+            document.getElementById('routine-list').addEventListener('change', (e) => {
+                if (e.target.classList.contains('routine-checkbox')) {
+                    const id = e.target.dataset.id;
+                    const rec = getDayRecord(selectedDateStr);
+                    if (e.target.checked) {
+                        if (!rec.completedIds.includes(id)) rec.completedIds.push(id);
+                    } else {
+                        rec.completedIds = rec.completedIds.filter(item => item !== id);
+                    }
+                    saveState();
+                    renderAll();
+                }
+            });
+
+            document.getElementById('routine-list').addEventListener('click', (e) => {
+                const btn = e.target.closest('button[data-action]');
+                if (!btn) return;
+                const action = btn.dataset.action;
+                const id = btn.dataset.id;
+                const routine = state.routines.find(r => r.id === id);
+                if (!routine) return;
+
+                if (action === 'toggle-reminder') {
+                    routine.reminderEnabled = !routine.reminderEnabled;
+                    saveState();
+                    renderRoutineList();
+                    showToast(routine.reminderEnabled ? `'${routine.title}' 알림이 켜졌습니다.` : `'${routine.title}' 알림이 꺼졌습니다.`);
+                } else if (action === 'edit') {
+                    openRoutineModal(routine);
+                } else if (action === 'delete') {
+                    openConfirmModal(
+                        '루틴 삭제',
+                        `'${routine.title}' 항목을 삭제할까요? 기존 체크 기록은 유지되지만 목록에서 사라집니다.`,
+                        () => {
+                            state.routines = state.routines.filter(r => r.id !== id);
+                            saveState();
+                            renderAll();
+                            showToast('루틴이 삭제되었습니다.');
+                        }
+                    );
+                }
+            });
+
+            // Add / Edit Modal
+            document.getElementById('btn-open-add-modal').addEventListener('click', () => openRoutineModal());
+            document.getElementById('btn-empty-add').addEventListener('click', () => openRoutineModal());
+            document.getElementById('btn-close-modal').addEventListener('click', closeRoutineModal);
+            document.getElementById('btn-cancel-modal').addEventListener('click', closeRoutineModal);
+
+            document.getElementById('routine-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const id = document.getElementById('edit-routine-id').value;
+                const category = document.getElementById('input-category').value.trim();
+                const title = document.getElementById('input-title').value.trim();
+                const reminderTime = document.getElementById('input-time').value;
+                const reminderEnabled = document.getElementById('input-reminder-enabled').checked;
+
+                if (!category || !title) return;
+
+                if (id) {
+                    const target = state.routines.find(r => r.id === id);
+                    if (target) {
+                        target.category = category;
+                        target.title = title;
+                        target.reminderTime = reminderTime;
+                        target.reminderEnabled = reminderEnabled;
+                    }
+                    showToast('루틴이 수정되었습니다.');
+                } else {
+                    state.routines.push({
+                        id: 'r_' + Date.now(),
+                        category,
+                        title,
+                        reminderTime,
+                        reminderEnabled
+                    });
+                    showToast('새 루틴이 추가되었습니다.');
+                }
+
+                saveState();
+                closeRoutineModal();
+                renderAll();
+            });
+
+            // Confirm Modal
+            document.getElementById('btn-confirm-cancel').addEventListener('click', closeConfirmModal);
+            document.getElementById('btn-confirm-ok').addEventListener('click', () => {
+                if (typeof confirmCallback === 'function') confirmCallback();
+                closeConfirmModal();
+            });
+
+            // Daily Memo Auto-save
+            let memoTimeout;
+            document.getElementById('daily-memo').addEventListener('input', (e) => {
+                const statusEl = document.getElementById('memo-save-status');
+                statusEl.textContent = '저장 중...';
+                clearTimeout(memoTimeout);
+                memoTimeout = setTimeout(() => {
+                    const rec = getDayRecord(selectedDateStr);
+                    rec.memo = e.target.value;
+                    saveState();
+                    statusEl.textContent = '자동 저장됨';
+                }, 250);
+            });
+
+            // Copy Markdown
+            document.getElementById('btn-copy-markdown').addEventListener('click', () => {
+                const rec = getDayRecord(selectedDateStr);
+                const rate = getCompletionRate(selectedDateStr);
+                const checklistMd = state.routines.map(r => {
+                    const mark = rec.completedIds.includes(r.id) ? 'x' : ' ';
+                    return `- [${mark}] [${r.category}] ${r.title}`;
+                }).join('\n');
+
+                const md = `## ${formatKoreanDate(selectedDateStr)} 데일리 루틴 (${rate}%)\n\n### 체크리스트\n${checklistMd}\n\n### 하루 3줄 회고\n${rec.memo ? rec.memo : '(기록 없음)'}\n`;
+                copyTextToClipboard(md);
+            });
+
+            // Tracker Tabs
+            const tabWeekly = document.getElementById('tab-weekly');
+            const tabMonthly = document.getElementById('tab-monthly');
+            const viewWeekly = document.getElementById('view-weekly');
+            const viewMonthly = document.getElementById('view-monthly');
+
+            tabWeekly.addEventListener('click', () => {
+                activeTrackerTab = 'weekly';
+                viewWeekly.classList.remove('hidden');
+                viewMonthly.classList.add('hidden');
+                tabWeekly.className = 'px-2.5 py-1 rounded-md text-xs font-semibold bg-white text-charcoal shadow-sm transition-all';
+                tabMonthly.className = 'px-2.5 py-1 rounded-md text-xs font-semibold text-charcoal-muted hover:text-charcoal transition-all';
+            });
+
+            tabMonthly.addEventListener('click', () => {
+                activeTrackerTab = 'monthly';
+                viewMonthly.classList.remove('hidden');
+                viewWeekly.classList.add('hidden');
+                tabMonthly.className = 'px-2.5 py-1 rounded-md text-xs font-semibold bg-white text-charcoal shadow-sm transition-all';
+                tabWeekly.className = 'px-2.5 py-1 rounded-md text-xs font-semibold text-charcoal-muted hover:text-charcoal transition-all';
+            });
+
+            // Jump to date from tracker
+            const handleDateJump = (e) => {
+                const btn = e.target.closest('button[data-jump-date]');
+                if (!btn) return;
+                selectedDateStr = btn.dataset.jumpDate;
+                renderAll();
+            };
+            document.getElementById('weekly-chart').addEventListener('click', handleDateJump);
+            document.getElementById('monthly-heatmap').addEventListener('click', handleDateJump);
+
+            // Notification Controls
+            document.getElementById('btn-request-notif').addEventListener('click', async () => {
+                if (!('Notification' in window)) {
+                    showToast('이 브라우저는 알림 기능을 지원하지 않습니다.', 'error');
+                    return;
+                }
+                try {
+                    const result = await Notification.requestPermission();
+                    updateNotificationBadge();
+                    if (result === 'granted') {
+                        showToast('브라우저 알림 권한이 허용되었습니다.');
+                    } else {
+                        showToast('알림 권한이 허용되지 않았습니다.', 'error');
+                    }
+                } catch (e) {
+                    showToast('알림 권한 요청 중 오류가 발생했습니다.', 'error');
+                }
+            });
+
+            document.getElementById('btn-test-notif').addEventListener('click', () => {
+                triggerReminderNotification('2027 데일리 루틴 테스트', '설정한 시간에 이렇게 리마인드해 드립니다.');
+            });
+
+            const toggleSound = document.getElementById('toggle-sound');
+            toggleSound.checked = state.settings.soundEnabled;
+            toggleSound.addEventListener('change', (e) => {
+                state.settings.soundEnabled = e.target.checked;
+                saveState();
+                if (e.target.checked) playGentleChime();
+            });
+
+            // JSON Export
+            document.getElementById('btn-export').addEventListener('click', () => {
+                try {
+                    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = `routine-2027-backup-${getTodayDateStr()}.json`;
+                    a.click();
+                    URL.revokeObjectURL(url);
+                    showToast('백업 파일(JSON)을 다운로드했습니다.');
+                } catch (e) {
+                    showToast('내보내기 중 오류가 발생했습니다.', 'error');
+                }
+            });
+
+            // JSON Import
+            document.getElementById('input-import').addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    try {
+                        const imported = JSON.parse(event.target.result);
+                        if (!Array.isArray(imported.routines) || typeof imported.records !== 'object') {
+                            throw new Error('Invalid format');
+                        }
+                        openConfirmModal(
+                            '데이터 복원',
+                            '현재 저장된 루틴과 기록을 불러온 백업 파일 내용으로 덮어쓸까요?',
+                            () => {
+                                state.routines = imported.routines;
+                                state.records = imported.records;
+                                state.settings = imported.settings || { soundEnabled: true };
+                                saveState();
+                                document.getElementById('toggle-sound').checked = state.settings.soundEnabled;
+                                renderAll();
+                                showToast('백업 데이터를 성공적으로 복원했습니다.');
+                            }
+                        );
+                    } catch (err) {
+                        showToast('올바른 JSON 백업 파일이 아닙니다.', 'error');
+                    }
+                    e.target.value = ''; // reset input
+                };
+                reader.readAsText(file);
+            });
+        }
+
+        // --- App Initialization ---
+        window.addEventListener('DOMContentLoaded', () => {
+            loadState();
+            bindEvents();
+            updateNotificationBadge();
+            renderAll();
+
+            // Check reminders every 15 seconds
+            setInterval(checkReminders, 15000);
+        });
+    </script>
+</body>
+</html>
+```
