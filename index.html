@@ -284,7 +284,7 @@
                     <span id="notif-status-badge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-coolgray-100 text-charcoal-muted whitespace-nowrap">확인 중</span>
                 </div>
                 <p class="text-xs text-charcoal-muted leading-relaxed mb-3.5">
-                    페이지가 열려 있을 때 각 루틴에 설정된 시간이 되면 브라우저 알림과 토스트로 리마인드해 드립니다.
+                    페이지가 열려 있을 때 각 루틴에 설정된 시간이 되면 알림·소리·진동으로 리마인드해 드립니다.
                 </p>
 
                 <div class="flex flex-wrap items-center gap-2 mb-3">
@@ -301,6 +301,18 @@
                     <span class="text-xs font-medium text-charcoal">부드러운 알림음(비프음) 사용</span>
                     <div class="relative inline-flex items-center shrink-0">
                         <input type="checkbox" id="toggle-sound" class="sr-only peer" checked>
+                        <div class="w-9 h-5 bg-coolgray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-burgundy-700"></div>
+                    </div>
+                </label>
+
+                <!-- Vibration Toggle -->
+                <label id="vibration-toggle-row" class="flex items-center justify-between pt-3 mt-3 border-t border-coolgray-100 cursor-pointer">
+                    <div class="pr-2">
+                        <span class="text-xs font-medium text-charcoal block">진동 알림 사용</span>
+                        <span id="vibration-support-note" class="text-[11px] text-coolgray-400">화면이 켜져 있고 페이지가 열려 있을 때 진동합니다.</span>
+                    </div>
+                    <div class="relative inline-flex items-center shrink-0">
+                        <input type="checkbox" id="toggle-vibration" class="sr-only peer" checked>
                         <div class="w-9 h-5 bg-coolgray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-burgundy-700"></div>
                     </div>
                 </label>
@@ -332,6 +344,12 @@
                 <div>
                     <label for="input-title" class="block text-xs font-semibold text-charcoal mb-1.5">루틴 내용</label>
                     <input type="text" id="input-title" required placeholder="예: 드라이브 영어 섀도잉 (15~20분)" class="w-full rounded-xl border border-coolgray-200 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-burgundy-700/20 focus:border-burgundy-700" />
+                </div>
+
+                <div>
+                    <label for="input-link-url" class="block text-xs font-semibold text-charcoal mb-1.5">바로 듣기 링크 (유튜브·라디오 주소, 선택)</label>
+                    <input type="text" id="input-link-url" inputmode="url" placeholder="https://youtube.com/@채널명" class="w-full rounded-xl border border-coolgray-200 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-burgundy-700/20 focus:border-burgundy-700" />
+                    <p class="text-[11px] text-coolgray-400 mt-1">주소를 입력하면 루틴 카드에 '바로 듣기' 버튼이 표시됩니다.</p>
                 </div>
 
                 <div class="grid grid-cols-2 gap-3 items-center pt-1">
@@ -383,12 +401,12 @@
 
         // Default routines tailored to user's lifestyle
         const DEFAULT_ROUTINES = [
-            { id: 'r1', category: '이동/영어', title: '드라이브 영어 섀도잉 (15~20분)', reminderTime: '08:30', reminderEnabled: true },
-            { id: 'r2', category: '기록/성장', title: '하루 10분 에세이·회고 (생각 3줄 정리)', reminderTime: '21:30', reminderEnabled: true },
-            { id: 'r3', category: '건강/수분', title: '기상 직후 미지근한 물 한 잔', reminderTime: '07:30', reminderEnabled: true },
-            { id: 'r4', category: '건강/카페인', title: '오후 카페인 컷오프 (디카페인/연하게)', reminderTime: '14:00', reminderEnabled: true },
-            { id: 'r5', category: '건강/식단', title: '저당·고단백 식단 기준 유지', reminderTime: '12:00', reminderEnabled: false },
-            { id: 'r6', category: '휴식/독서', title: '잠들기 전 20분 이북(E-book) 독서', reminderTime: '22:30', reminderEnabled: true }
+            { id: 'r1', category: '이동/영어', title: '드라이브 영어 섀도잉 (15~20분)', reminderTime: '08:30', reminderEnabled: true, linkUrl: '' },
+            { id: 'r2', category: '기록/성장', title: '하루 10분 에세이·회고 (생각 3줄 정리)', reminderTime: '21:30', reminderEnabled: true, linkUrl: '' },
+            { id: 'r3', category: '건강/수분', title: '기상 직후 미지근한 물 한 잔', reminderTime: '07:30', reminderEnabled: true, linkUrl: '' },
+            { id: 'r4', category: '건강/카페인', title: '오후 카페인 컷오프 (디카페인/연하게)', reminderTime: '14:00', reminderEnabled: true, linkUrl: '' },
+            { id: 'r5', category: '건강/식단', title: '저당·고단백 식단 기준 유지', reminderTime: '12:00', reminderEnabled: false, linkUrl: '' },
+            { id: 'r6', category: '휴식/독서', title: '잠들기 전 20분 이북(E-book) 독서', reminderTime: '22:30', reminderEnabled: true, linkUrl: '' }
         ];
 
         // Application State
@@ -396,7 +414,8 @@
             routines: [],
             records: {}, // { 'YYYY-MM-DD': { completedIds: ['r1', ...], memo: '...' } }
             settings: {
-                soundEnabled: true
+                soundEnabled: true,
+                vibrationEnabled: true
             }
         };
 
@@ -434,21 +453,34 @@
             return formatDateStr(d);
         }
 
+        function normalizeLinkUrl(rawUrl) {
+            const trimmed = String(rawUrl || '').trim();
+            if (!trimmed) return '';
+            if (/^https?:\/\//i.test(trimmed)) return trimmed;
+            if (/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(trimmed)) return '';
+            return 'https://' + trimmed;
+        }
+
         // --- Storage Management ---
         function loadState() {
             try {
                 const raw = localStorage.getItem(STORAGE_KEY);
                 if (raw) {
                     const parsed = JSON.parse(raw);
-                    state.routines = Array.isArray(parsed.routines) ? parsed.routines : [...DEFAULT_ROUTINES];
+                    state.routines = Array.isArray(parsed.routines)
+                        ? parsed.routines.map(r => ({ ...r, linkUrl: r.linkUrl || '' }))
+                        : [...DEFAULT_ROUTINES];
                     state.records = parsed.records && typeof parsed.records === 'object' ? parsed.records : {};
                     state.settings = parsed.settings && typeof parsed.settings === 'object'
-                        ? { soundEnabled: parsed.settings.soundEnabled !== false }
-                        : { soundEnabled: true };
+                        ? {
+                            soundEnabled: parsed.settings.soundEnabled !== false,
+                            vibrationEnabled: parsed.settings.vibrationEnabled !== false
+                          }
+                        : { soundEnabled: true, vibrationEnabled: true };
                 } else {
                     state.routines = [...DEFAULT_ROUTINES];
                     state.records = {};
-                    state.settings = { soundEnabled: true };
+                    state.settings = { soundEnabled: true, vibrationEnabled: true };
                     saveState();
                 }
             } catch (e) {
@@ -530,6 +562,40 @@
             }
         }
 
+        // --- Vibration Feedback (Vibration API) ---
+        function isVibrationSupported() {
+            return typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function';
+        }
+
+        function updateVibrationStatus() {
+            const noteEl = document.getElementById('vibration-support-note');
+            const toggleEl = document.getElementById('toggle-vibration');
+            const rowEl = document.getElementById('vibration-toggle-row');
+            if (!noteEl || !toggleEl || !rowEl) return;
+
+            if (!isVibrationSupported()) {
+                noteEl.textContent = '현재 브라우저·기기는 웹 진동을 지원하지 않습니다.';
+                toggleEl.disabled = true;
+                rowEl.classList.add('opacity-60', 'cursor-not-allowed');
+                rowEl.classList.remove('cursor-pointer');
+            } else {
+                noteEl.textContent = '화면이 켜져 있고 페이지가 열려 있을 때 진동합니다.';
+                toggleEl.disabled = false;
+                rowEl.classList.remove('opacity-60', 'cursor-not-allowed');
+                rowEl.classList.add('cursor-pointer');
+            }
+        }
+
+        function triggerVibration(pattern = [200, 100, 200]) {
+            if (!state.settings.vibrationEnabled || !isVibrationSupported()) return false;
+            try {
+                return Boolean(navigator.vibrate(pattern));
+            } catch (e) {
+                console.warn('Vibration API skipped:', e);
+                return false;
+            }
+        }
+
         // --- Toast Notification ---
         function showToast(message, type = 'info') {
             const container = document.getElementById('toast-container');
@@ -591,6 +657,7 @@
         }
 
         function triggerReminderNotification(title, body) {
+            triggerVibration([200, 100, 200]);
             playGentleChime();
             showToast(`⏰ ${title}: ${body}`, 'reminder');
 
@@ -672,6 +739,8 @@
             emptyEl.classList.add('hidden');
             listEl.innerHTML = state.routines.map(routine => {
                 const isChecked = rec.completedIds.includes(routine.id);
+                const safeLinkUrl = normalizeLinkUrl(routine.linkUrl);
+
                 const reminderBadge = routine.reminderTime
                     ? `<button type="button" data-action="toggle-reminder" data-id="${routine.id}" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium whitespace-nowrap transition-colors ${
                         routine.reminderEnabled
@@ -685,19 +754,32 @@
                     </button>`
                     : '';
 
+                const listenButton = safeLinkUrl
+                    ? `<div class="mt-2">
+                        <a href="${escapeHtml(safeLinkUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-burgundy-700 hover:bg-burgundy-800 text-white text-[11px] font-semibold whitespace-nowrap transition-colors shadow-sm">
+                            <svg class="w-3 h-3 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z" />
+                            </svg>
+                            바로 듣기
+                        </a>
+                    </div>`
+                    : '';
+
                 return `
                     <li class="group flex items-start sm:items-center justify-between gap-2 sm:gap-3 p-3 sm:p-3.5 rounded-xl border transition-all ${
                         isChecked
                             ? 'bg-coolgray-50/80 border-coolgray-200'
                             : 'bg-white border-coolgray-200 hover:border-coolgray-300'
                     }">
-                        <label class="flex items-start gap-2.5 sm:gap-3 flex-1 min-w-0 cursor-pointer select-none">
-                            <input type="checkbox" class="routine-checkbox sr-only" data-id="${routine.id}" ${isChecked ? 'checked' : ''} />
-                            <span class="custom-check mt-0.5 w-5 h-5 rounded-md border-2 border-coolgray-300 flex items-center justify-center shrink-0 transition-colors bg-white">
-                                <svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                                </svg>
-                            </span>
+                        <div class="flex items-start gap-2.5 sm:gap-3 flex-1 min-w-0">
+                            <label class="mt-0.5 cursor-pointer select-none shrink-0">
+                                <input type="checkbox" class="routine-checkbox sr-only" data-id="${routine.id}" ${isChecked ? 'checked' : ''} />
+                                <span class="custom-check w-5 h-5 rounded-md border-2 border-coolgray-300 flex items-center justify-center transition-colors bg-white">
+                                    <svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                                    </svg>
+                                </span>
+                            </label>
                             <div class="min-w-0 flex-1">
                                 <div class="flex flex-wrap items-center gap-1.5 mb-1">
                                     <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-coolgray-100 text-charcoal-muted whitespace-nowrap">
@@ -705,13 +787,14 @@
                                     </span>
                                     ${reminderBadge}
                                 </div>
-                                <p class="text-sm font-medium leading-snug transition-colors ${
+                                <p data-action="toggle-check" data-id="${routine.id}" class="cursor-pointer select-none text-sm font-medium leading-snug transition-colors ${
                                     isChecked ? 'line-through text-coolgray-400' : 'text-charcoal'
                                 }">
                                     ${escapeHtml(routine.title)}
                                 </p>
+                                ${listenButton}
                             </div>
-                        </label>
+                        </div>
 
                         <!-- Edit / Delete Controls -->
                         <div class="flex items-center gap-0.5 sm:gap-1 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity shrink-0">
@@ -816,6 +899,7 @@
             const idInput = document.getElementById('edit-routine-id');
             const catInput = document.getElementById('input-category');
             const titleInput = document.getElementById('input-title');
+            const linkInput = document.getElementById('input-link-url');
             const timeInput = document.getElementById('input-time');
             const enabledInput = document.getElementById('input-reminder-enabled');
 
@@ -824,6 +908,7 @@
                 idInput.value = routine.id;
                 catInput.value = routine.category;
                 titleInput.value = routine.title;
+                linkInput.value = routine.linkUrl || '';
                 timeInput.value = routine.reminderTime || '';
                 enabledInput.checked = !!routine.reminderEnabled;
             } else {
@@ -831,6 +916,7 @@
                 idInput.value = '';
                 catInput.value = '';
                 titleInput.value = '';
+                linkInput.value = '';
                 timeInput.value = '09:00';
                 enabledInput.checked = true;
             }
@@ -911,6 +997,20 @@
             });
 
             document.getElementById('routine-list').addEventListener('click', (e) => {
+                const titleToggle = e.target.closest('[data-action="toggle-check"]');
+                if (titleToggle) {
+                    const id = titleToggle.dataset.id;
+                    const rec = getDayRecord(selectedDateStr);
+                    if (rec.completedIds.includes(id)) {
+                        rec.completedIds = rec.completedIds.filter(item => item !== id);
+                    } else {
+                        rec.completedIds.push(id);
+                    }
+                    saveState();
+                    renderAll();
+                    return;
+                }
+
                 const btn = e.target.closest('button[data-action]');
                 if (!btn) return;
                 const action = btn.dataset.action;
@@ -950,16 +1050,23 @@
                 const id = document.getElementById('edit-routine-id').value;
                 const category = document.getElementById('input-category').value.trim();
                 const title = document.getElementById('input-title').value.trim();
+                const rawLinkUrl = document.getElementById('input-link-url').value.trim();
+                const linkUrl = normalizeLinkUrl(rawLinkUrl);
                 const reminderTime = document.getElementById('input-time').value;
                 const reminderEnabled = document.getElementById('input-reminder-enabled').checked;
 
                 if (!category || !title) return;
+                if (rawLinkUrl && !linkUrl) {
+                    showToast('올바른 웹 주소(http/https)를 입력해 주세요.', 'error');
+                    return;
+                }
 
                 if (id) {
                     const target = state.routines.find(r => r.id === id);
                     if (target) {
                         target.category = category;
                         target.title = title;
+                        target.linkUrl = linkUrl;
                         target.reminderTime = reminderTime;
                         target.reminderEnabled = reminderEnabled;
                     }
@@ -969,6 +1076,7 @@
                         id: 'r_' + Date.now(),
                         category,
                         title,
+                        linkUrl,
                         reminderTime,
                         reminderEnabled
                     });
@@ -1077,6 +1185,19 @@
                 if (e.target.checked) playGentleChime();
             });
 
+            const toggleVibration = document.getElementById('toggle-vibration');
+            toggleVibration.checked = state.settings.vibrationEnabled;
+            toggleVibration.addEventListener('change', (e) => {
+                state.settings.vibrationEnabled = e.target.checked;
+                saveState();
+                if (e.target.checked) {
+                    const ok = triggerVibration([150, 80, 150]);
+                    if (!ok && isVibrationSupported()) {
+                        showToast('기기 무음 설정 등으로 진동이 제한될 수 있습니다.');
+                    }
+                }
+            });
+
             // JSON Export
             document.getElementById('btn-export').addEventListener('click', () => {
                 try {
@@ -1108,11 +1229,17 @@
                             '데이터 복원',
                             '현재 저장된 루틴과 기록을 불러온 백업 파일 내용으로 덮어쓸까요?',
                             () => {
-                                state.routines = imported.routines;
+                                state.routines = imported.routines.map(r => ({ ...r, linkUrl: r.linkUrl || '' }));
                                 state.records = imported.records;
-                                state.settings = imported.settings || { soundEnabled: true };
+                                state.settings = imported.settings && typeof imported.settings === 'object'
+                                    ? {
+                                        soundEnabled: imported.settings.soundEnabled !== false,
+                                        vibrationEnabled: imported.settings.vibrationEnabled !== false
+                                      }
+                                    : { soundEnabled: true, vibrationEnabled: true };
                                 saveState();
                                 document.getElementById('toggle-sound').checked = state.settings.soundEnabled;
+                                document.getElementById('toggle-vibration').checked = state.settings.vibrationEnabled;
                                 renderAll();
                                 showToast('백업 데이터를 성공적으로 복원했습니다.');
                             }
@@ -1131,6 +1258,7 @@
             loadState();
             bindEvents();
             updateNotificationBadge();
+            updateVibrationStatus();
             renderAll();
 
             // Check reminders every 15 seconds
